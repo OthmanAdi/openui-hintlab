@@ -24,6 +24,14 @@ const HintDesk=defineComponent({name:'HintDesk',description:'Teacher decision de
 const library=createLibrary({root:'HintDesk',components:[HintDesk]});
 function tokenized(line){return line.split(/("[^"]*"|\b(?:for|in|print|len|range|append|\d+)\b)/g).map((token,i)=><span key={i} className={/^"/.test(token)?'string':/^\d+$/.test(token)?'num':/^(for|in)$/.test(token)?'kw':/^(print|len|range|append)$/.test(token)?'fn':''}>{token}</span>)}
 function Code({p}) {return <div className="editor"><div><span className="filetab">{p.file}</span><small>PYTHON 3</small></div><pre aria-label="Python code">{p.code.map((line,i)=><code key={i}><i aria-hidden="true">{i+1}</i>{tokenized(line)}</code>)}</pre></div>}
+function Reconsider({a,update}) {
+ const [editing,setEditing]=useState(false),[value,setValue]=useState(''),[error,setError]=useState('');
+ if(a.revision!==undefined)return <p className="locked"><span>Prediction after hint</span><b>{a.revision}</b></p>;
+ if(a.revealed)return null;
+ if(!editing)return <button className="revise" onClick={()=>setEditing(true)}>Revise prediction</button>;
+ const save=e=>{e.preventDefault();const result=lock({...empty(),draft:value});if(!result.locked){setError('Enter a whole number.');return}update({...a,revision:result.prediction});};
+ return <form onSubmit={save}><label htmlFor="revision">Prediction after the hint</label><div><input autoFocus id="revision" inputMode="numeric" value={value} onChange={e=>{setValue(e.target.value);setError('')}}/><button className="primary">Save revision</button></div><p className="error" role="alert">{error}</p></form>;
+}
 function load(){try{const saved=JSON.parse(sessionStorage.getItem('hintlab-attempts-v1'));if(saved&&[0,1].includes(saved.index)&&Array.isArray(saved.attempts)&&saved.attempts.length===2)return saved;}catch{} return {index:0,attempts:[empty(),empty()]};}
 function App(){
  const [state,setState]=useState(load),[learnerOnly,setLearnerOnly]=useState(false),[err,setErr]=useState(''),[finished,setFinished]=useState(false);
@@ -37,7 +45,8 @@ function App(){
  <div className={'desks '+(learnerOnly?'solo':'')}><section className="learner"><div className="deskhead"><span className="avatar">L</span><div><span className="meta">Learner desk</span><h2>{p.title}</h2></div></div>
  <Code p={p}/><div className="exercise"><h3>{p.question}</h3>{a.locked?<p className="locked"><span>Locked prediction</span><b>{a.prediction}</b></p>:<form onSubmit={submit}><label htmlFor="prediction">Your prediction</label><div><input id="prediction" inputMode="numeric" autoComplete="off" placeholder="Enter a number" value={a.draft} onChange={e=>{update({...a,draft:e.target.value});setErr('')}}/><button className="primary">Lock prediction ↵</button></div><p className="error" role="alert">{err}</p></form>}
  {a.sent&&<blockquote className="received"><small>Hint from your teacher</small>{a.sent}</blockquote>}
- {a.revealed?<div className="answer"><small>Python output</small><strong>{p.answer}</strong><p>{p.explanation}</p>{!finished?<button className="primary" onClick={next}>{index===0?'Next exercise →':'Finish practice ✓'}</button>:<p className="done">Practice complete · 2 exercises reviewed.</p>}</div>:<div className="status"><i/>{a.locked?'Prediction locked. The teacher can now share a hint.':'The result stays hidden until you lock in a prediction.'}</div>}</div></section>
+ {a.sent&&<Reconsider key={p.id} a={a} update={update}/>}
+ {a.revealed?<div className="answer"><small>Python output</small><strong>{p.answer}</strong><p>{p.explanation}</p>{!finished?<button className="primary" onClick={next}>{index===0?'Next exercise →':'Finish practice ✓'}</button>:<p className="done">Practice complete · 2 exercises reviewed.</p>}</div>:<div className="status"><i/>{a.sent?(a.revision===undefined?'Compare your prediction with the hint before the reveal.':'Your original and revised predictions are saved.') : a.locked?'Prediction locked. The teacher can now share a hint.':'The result stays hidden until you lock in a prediction.'}</div>}</div></section>
  <div hidden={learnerOnly}><Renderer key={p.id} library={library} response={records[p.id].program} isStreaming={false}/></div></div>
  <footer><span>HintLab / Classroom tools</span>{!learnerOnly&&<details><summary>OpenUI model replay</summary><p>The recorded {records[p.id].model} program supplies the focus and hints. Prediction matching, delivery and reveal happen in your browser.</p><pre>{records[p.id].program}</pre></details>}</footer></main></Context.Provider>;
 }

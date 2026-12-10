@@ -23,6 +23,12 @@ try {
  await page.getByRole('button',{name:'Split desk'}).click();
  await page.getByRole('button',{name:/Send this hint/}).click();
  await learner.getByText('Hint from your teacher').waitFor();
+ await learner.getByText('Compare your prediction with the hint before the reveal.').waitFor();
+ await learner.getByRole('button',{name:'Revise prediction'}).click();
+ await learner.getByLabel('Prediction after the hint').fill('2');
+ await learner.getByRole('button',{name:'Save revision'}).click();
+ assert.deepEqual(await learner.locator('.locked b').allTextContents(),['1','2']);
+ await learner.getByText('Your original and revised predictions are saved.').waitFor();
  assert.equal(await learner.locator('.answer').count(),0);
  await page.getByRole('button',{name:/Review reveal/}).click();
  await page.getByRole('button',{name:'Cancel'}).click();
@@ -32,6 +38,7 @@ try {
  assert.equal(await learner.locator('.answer strong').innerText(),'2');
  await page.reload();
  await page.getByRole('button',{name:/Next exercise/}).waitFor();
+ assert.deepEqual(await learner.locator('.locked b').allTextContents(),['1','2']);
  await page.screenshot({path:'captures/decision.png',fullPage:true});
  await page.getByRole('button',{name:/Next exercise/}).click();
  await page.getByRole('heading',{name:'Where does the loop stop?'}).waitFor();

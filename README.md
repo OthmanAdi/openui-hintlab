@@ -4,7 +4,7 @@ A teacher and learner share a local Python practice studio. The learner predicts
 
 ## Try it
 
-Run `npm ci` and `npm run dev`. In the first exercise enter 1, lock the prediction, and preview the hint. Switch to Learner view to inspect what the learner sees. Switch back, send the hint and explicitly confirm the result reveal. Try the second exercise to investigate an exclusive stop bound.
+Run `npm ci` and `npm run dev`. In the first exercise enter 1, lock the prediction, and preview the hint. Switch to Learner view to inspect what the learner sees. Switch back, send the hint, optionally record a revised prediction alongside the original, and explicitly confirm the result reveal. Try the second exercise to investigate an exclusive stop bound.
 
 Attempts persist in sessionStorage across reloads in the same tab. Revealing the result ends the attempt. A fresh browser session starts a new practice run. The two desks simulate a shared-device classroom exercise. Role separation is a display control, not a network authentication system.
 
