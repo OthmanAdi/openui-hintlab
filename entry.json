@@ -1,0 +1,21 @@
+{
+  "title": "HintLab",
+  "oneLine": "Let a teacher preview a targeted hint while a learner keeps thinking independently.",
+  "hook": "Can you help a learner without giving away the result? Lock a prediction and try both sides.",
+  "howToTry": [
+    "Predict 1 and lock your answer.",
+    "Preview the question privately. Send it to the learner.",
+    "Review and confirm the reveal. Try the loop exercise next."
+  ],
+  "outputs": [
+    "Locked learner prediction",
+    "Teacher-only model-generated hint preview",
+    "Shared question or irreversible output reveal",
+    "Second exercise with a different misconception"
+  ],
+  "film-steps": [
+    "Show the two desks and enter a prediction of 1.",
+    "Preview the hint while the learner has no answer.",
+    "Send the hint, reveal the result 2, then open the loop problem."
+  ]
+}

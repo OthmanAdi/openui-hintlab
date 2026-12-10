@@ -1,0 +1,14 @@
+{
+  "alias": {
+    "model": "qwen2.5:3b",
+    "generatedAt": "2026-12-10T16:54:39.1275004Z",
+    "raw": "root = HintDesk(\"List identity\", \"Which line would create another list? Where do both names point after assignment?\", \"Which line in the assignment binds the same list?\")",
+    "program": "root = HintDesk(\"List identity\", \"Which line would create another list? Where do both names point after assignment?\", \"Which line in the assignment binds the same list?\")"
+  },
+  "range": {
+    "model": "qwen2.5:3b",
+    "generatedAt": "2026-12-10T16:54:39.5453419Z",
+    "raw": "root = HintDesk(\"Loop bounds\", \"Does the loop visit its stop value?\", \"Which values reach the addition line?\")",
+    "program": "root = HintDesk(\"Loop bounds\", \"Does the loop visit its stop value?\", \"Which values reach the addition line?\")"
+  }
+}

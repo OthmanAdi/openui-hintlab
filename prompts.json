@@ -1,0 +1,4 @@
+{
+  "alias": "You output one OpenUI Lang component for a teacher. A learner predicts an alias points to a new list. In Python assignment binds the same list. Complete the three-string component in ONE LINE. Short title followed by exactly two helpful questions. The first should ask whether assignment created a second list. The second should ask the learner to draw the references. No output values. Use this precise structure: root = HintDesk(\"List identity\", \"Which line would create another list?\", \"Where do both names point after assignment?\")",
+  "range": "You output one OpenUI Lang component for a teacher. Python range(start, stop) excludes stop. The learner is predicting a running sum. Return exactly one short line. Use this precise structure with exactly three strings and finish after the closing parenthesis: root = HintDesk(\"Loop bounds\", \"Does the loop visit its stop value?\", \"Which values reach the addition line?\")"
+}
